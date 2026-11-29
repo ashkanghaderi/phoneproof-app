@@ -23,7 +23,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/SpaceGrotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=4892619">
+<link rel="stylesheet" href="assets/site.css?v=b919e32">
 <script>document.documentElement.classList.replace('no-js','js')</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "PhoneProof", "operatingSystem": "iOS 17+, Android 8+", "applicationCategory": "UtilitiesApplication", "description": "PhoneProof tests every part of a phone in minutes and turns the result into a signed report buyers can verify. No ads, no tracking, no account. For iPhone and Android.", "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://ashkanghaderi.github.io/phoneproof-app/", "image": "https://ashkanghaderi.github.io/phoneproof-app/og/en.png"}</script>
 </head>
@@ -55,19 +55,19 @@
 <div class="container narrow"><p class="eyebrow"><svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M48,184h72v40H48ZM152,32V88h56Z" opacity="0.2"/><path d="M120,176h-8v-4a28,28,0,0,0-56,0v4H48a8,8,0,0,0-8,8v40a8,8,0,0,0,8,8h72a8,8,0,0,0,8-8V184A8,8,0,0,0,120,176Zm-48-4a12,12,0,0,1,24,0v4H72Zm40,44H56V192h56ZM213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40v88a8,8,0,0,0,16,0V40h88V88a8,8,0,0,0,8,8h48V216H160a8,8,0,0,0,0,16h40a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160Z"/></svg>PhoneProof</p></div></section>
 <article class="container narrow prose">
 <h1>Privacy Policy</h1>
-<p><strong>Version 2026-11-28</strong></p>
+<p><strong>Version 2026-11-29</strong></p>
 <p>PhoneProof checks your phone's hardware and creates a signed report. This policy explains what happens to your information. The short version: <strong>we don't collect it.</strong> There's no account, no advertising, no analytics and no tracking. Everything happens on your phone.</p>
 <h2>Who we are</h2>
-<p>PhoneProof is published by Pooya Khoshbakht, Joop Geesinkweg 201, 1114 AB Amsterdam, the Netherlands. Contact: <a href="mailto:shaibow@gmail.com">shaibow@gmail.com</a>, +31 6 13727117.</p>
+<p>PhoneProof is published by techlaim. Contact: <a href="mailto:shaibow@gmail.com.">shaibow@gmail.com.</a></p>
 <h2>What the app uses, and why</h2>
 <p>The app only uses these while a test runs, and only to check that the part works:</p>
 <ul><li><strong>Camera:</strong> to check each lens, autofocus, zoom and lens dust, and to take the photos you add to a report.</li><li><strong>Microphone:</strong> to listen for a short test tone. Nothing is recorded or stored.</li><li><strong>Location:</strong> to check that GPS gets a fix. Your location isn't stored or shared.</li><li><strong>Motion sensors, Bluetooth, Wi-Fi, NFC, cellular status, battery and storage information:</strong> to check that they work.</li><li><strong>Face ID / Touch ID / fingerprint:</strong> the system checks your face or fingerprint. The app only learns whether it matched.</li><li><strong>Photos (iPhone):</strong> to find the Settings screenshot you just took for a proof screen. Only that screenshot is read.</li><li><strong>Notifications:</strong> only if you turn on weekly reminders. They're created on your phone.</li></ul>
 <h2>What is stored, and where</h2>
-<p>Reports, test results, evidence photos, your streak and your settings are stored <strong>only on your phone</strong>. You can delete a report at any time, and deleting the app deletes everything.</p>
-<p>A report can contain: your phone's model, system version and storage size, the test results and measurements, photos you took for the report, and, if you ran the IMEI proof, the IMEI.</p>
+<p>Reports, test results, evidence photos, your streak and your settings are stored <strong>only on your phone</strong>. You can delete a report at any time, and deleting the app deletes them. On iPhone, the report-signing key itself can stay in the phone's secure keychain after the app is deleted; erasing the phone removes it.</p>
+<p>A report can contain: your phone's model, system version and storage size, the test results and measurements, the photos you choose to add, and, if you ran the IMEI proof, the IMEI. Before a report is created, you see every photo and choose which ones to add: photos taken automatically by each camera during the camera tests (including the front camera), the cosmetic photos you took, and the Settings screenshots used for the proof tests. Settings screenshots can also show the phone's name, serial number, Wi-Fi and Bluetooth addresses, ICCID and EID. Photos you don't add stay on your phone and aren't shared.</p>
 <h2>When information leaves your phone</h2>
 <p>Only when <strong>you</strong> share a report (for example the PDF and the .phoneproof file with a buyer). The person you share it with can see everything in it. We never receive your reports.</p>
-<p>Each report is signed with a key that is created on your phone and kept in its secure hardware (Secure Enclave or Android Keystore). The key never leaves your phone. The report contains the matching public key, so anyone can check that it wasn't changed.</p>
+<p>Each report is signed with a key that is created on your phone and kept in its secure hardware (Secure Enclave or Android Keystore). The key never leaves your phone. The report contains the matching public key, so anyone can check that the report wasn't changed after it was signed. The signature on its own doesn't prove which phone made the report. For that, a buyer can use “Is this the phone?”: the buyer's phone shows a code, your phone signs it, and the buyer's phone checks the answer. This happens between the two phones only; nothing is sent over the internet.</p>
 <p>The Android app doesn't have permission to use the internet. The iPhone app makes no network requests of its own; links you tap (for example to Apple's repair prices) open in your browser.</p>
 <h2>Children</h2>
 <p>PhoneProof is not directed at children under 16.</p>
@@ -105,6 +105,6 @@
   </div>
 </footer>
 <div class="toast" role="status" aria-live="polite" hidden data-toast></div>
-<script src="assets/site.js?v=4892619" defer></script>
+<script src="assets/site.js?v=b919e32" defer></script>
 </body>
 </html>
