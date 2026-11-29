@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ashkanghaderi.github.io/phoneproof-app/sitemap.xml
