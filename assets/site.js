@@ -179,6 +179,21 @@
     reset.addEventListener('click', () => { original.forEach((v, i) => { state[i] = v; }); render(); fields[0].focus(); });
   }
 
+  // Verify page: the report fingerprint arrives in the URL fragment (#<sha256>) and never leaves the browser.
+  const verify = $('[data-verify]');
+  if (verify) {
+    const show = () => {
+      const sha = decodeURIComponent(location.hash.slice(1)).trim().toLowerCase();
+      const ok = /^[0-9a-f]{64}$/.test(sha);
+      verify.classList.toggle('empty', !ok);
+      $('[data-verify-code]', verify).textContent = ok ? sha.slice(0, 12).toUpperCase().match(/.{4}/g).join('-') : verify.dataset.none;
+      $('[data-verify-sha]', verify).textContent = ok ? sha : '';
+      $$('.lang a, .footer-langs a').forEach((link) => { if (ok && /verify\.html$/.test(link.pathname)) link.hash = sha; });
+    };
+    addEventListener('hashchange', show);
+    show();
+  }
+
   // Offer the visitor's own language once (no automatic redirect).
   const toast = $('[data-toast]');
   const data = JSON.parse(document.body.dataset.suggest || '{}');
@@ -191,7 +206,7 @@
       const p = document.createElement('p'); p.lang = wanted; p.textContent = s.text;
       const actions = document.createElement('div'); actions.className = 'actions';
       const go = document.createElement('a'); go.className = 'btn btn-primary btn-small'; go.lang = wanted;
-      go.href = current ? current.href : document.body.dataset.root + s.home; go.textContent = s.switch;
+      go.href = current ? current.href + location.hash : document.body.dataset.root + s.home; go.textContent = s.switch;
       const no = document.createElement('button'); no.type = 'button'; no.className = 'btn btn-ghost btn-small'; no.lang = wanted; no.textContent = s.dismiss;
       no.addEventListener('click', () => { store.set('pp-lang-dismissed', '1'); toast.hidden = true; });
       go.addEventListener('click', () => store.set('pp-lang-dismissed', '1'));

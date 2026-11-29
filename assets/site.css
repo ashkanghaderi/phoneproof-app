@@ -376,3 +376,15 @@ main:focus { outline: none; }
   .scanline, .orbit { display: none; }
   .js [data-reveal], .js .device-front, .js .device-back, .js .chip { opacity: 1; transform: none; }
 }
+
+/* ---------- verify page (QR target) ---------- */
+.verify-code { display: grid; gap: 14px; margin: 26px 0 6px; padding: 22px; border-radius: 20px; background: var(--surface); border: 1px solid rgba(62, 230, 176, .35);
+  box-shadow: 0 0 0 6px var(--accent-soft); }
+.verify-code > div { display: grid; gap: 4px; }
+.verify-code strong { font-size: clamp(1.6rem, 6vw, 2.4rem); color: var(--accent); letter-spacing: .06em; }
+.verify-code code { color: var(--muted); word-break: break-all; }
+.verify-code.empty strong { font-size: 1rem; color: var(--warn); letter-spacing: 0; font-family: var(--body); }
+.verify-steps { list-style: none; margin: 0 0 30px; padding: 0; display: grid; gap: 14px; }
+.verify-steps li { display: flex; gap: 16px; align-items: flex-start; padding: 16px; border-radius: 18px; background: var(--surface); border: 1px solid var(--border); }
+.verify-steps .step-num { width: 40px; height: 40px; font-size: 1rem; background: var(--accent-soft); color: var(--accent); border-color: rgba(62, 230, 176, .3); }
+.verify-steps p { margin: 6px 0 0; }
