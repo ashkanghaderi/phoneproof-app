@@ -214,6 +214,15 @@
       setTimeout(() => { toast.hidden = false; }, 1200);
     }
   }
+  // "How PhoneProof works" video: a big play button over the poster, hidden while playing and back at the end.
+  $$('[data-howto]').forEach((frame) => {
+    const v = frame.querySelector('video');
+    const btn = frame.querySelector('.howto-play');
+    if (!v || !btn) return;
+    btn.addEventListener('click', () => { v.play(); v.focus(); });
+    v.addEventListener('play', () => frame.classList.add('playing'));
+    v.addEventListener('ended', () => frame.classList.remove('playing'));
+  });
   // Choosing a language from the menu also counts as an answer.
   $$('.lang a, .footer-langs a').forEach((a) => a.addEventListener('click', () => store.set('pp-lang-dismissed', '1')));
 })();

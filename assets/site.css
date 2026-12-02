@@ -397,3 +397,11 @@ main:focus { outline: none; }
 .howto-transcript summary { cursor: pointer; font-weight: 600; }
 .howto-transcript ol { margin: 10px 0 0; padding-inline-start: 22px; display: grid; gap: 6px; }
 .howto-section h2.center { text-align: center; }
+.howto-frame { position: relative; }
+.howto-play { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; border: 0; cursor: pointer; color: #fff; font: inherit; font-weight: 600; background: linear-gradient(180deg, rgba(11, 13, 16, .15), rgba(11, 13, 16, .6)); transition: opacity .2s; }
+.howto-play-icon { display: grid; place-items: center; width: 84px; height: 84px; border-radius: 50%; background: var(--accent); color: #0B0D10; box-shadow: 0 12px 40px rgba(62, 230, 176, .45); transition: transform .2s; }
+.howto-play-icon svg { margin-inline-start: 4px; }
+.howto-play:hover .howto-play-icon, .howto-play:focus-visible .howto-play-icon { transform: scale(1.06); }
+.howto-play > span:last-child { padding: 6px 14px; border-radius: 999px; background: rgba(11, 13, 16, .72); }
+.howto-frame.playing .howto-play { opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .howto-play, .howto-play-icon { transition: none; } }
